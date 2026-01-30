@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>NEW SERVER 😊💗💖🔥</h1>
+    <p id="new"></p>
+    <input type="text" id="name">
+    <script>
+        function loadServer() {
+            let name=document.getElementById("name").value;
+            name=changeName(name);
+            fetch(`http://localhost:3000/day?name=${name}`)
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("new").innerHTML=data;
+            });
+        }
+
+        
+function changeName() {
+    let name=document.getElementById("name").value;
+    return name.toUpperCase()
+}
+    </script>
+    <button onclick="loadServer()">Load</button>
+</body>
+</html>

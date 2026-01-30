@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>LOGIN PAGE</h1>
+    <input type="text" id="username" placeholder="Enter username">
+    <input type="password" id="password" placeholder="Enter password">
+    <p id="message"></p>
+    <button onclick="signIn()">Login</button>
+    <script>
+        function signIn() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const box =document.getElementById("message");
+            fetch("http://localhost:3000/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success==true) {
+                    box.innerHTML=data.message;
+                    box.style.color="green";
+                    localStorage.setItem("username", data.username)
+                    setTimeout(() => {
+            window.location.href="dashboard.html";
+        },4000);
+                }
+                else if(data.success==false) {
+                    box.innerHTML=data.message;
+                    box.style.color="red";
+                }
+            })
+            .catch(error => {
+                box.innerHTML="Error connecting to server....";
+                box.style.color="red";
+            });
+        }
+    </script>
+</body>
+</html>

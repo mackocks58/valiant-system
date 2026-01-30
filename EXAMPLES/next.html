@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>NEXT DASHBOARD 🔥🔥</h1>
+    <p id="message"></p>
+    <input type="name" id="name">
+    <input type="tel" id="phone">
+    <script>
+        function loadData() {
+            let name = document.getElementById("name").value;
+            let phone = document.getElementById("phone").value;
+            fetch(`http://localhost:3000/next?name=${name}&&phone=${phone}`)
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("message").innerHTML=data;
+            });
+
+        }
+    </script>
+    <button onclick="loadData()">Try</button>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥</h2>
+    <p id="message"></p>
+    <input type="text" id="name" placeholder="Enter username">
+    <input type="password" id="password" placeholder="Enter password">
+    <script>
+        function loadDashboard() {
+            const username=document.getElementById("name").value;
+            const password=document.getElementById("password").value;
+            fetch("http://localhost:3000/cbr", {
+                method: "POST",
+                headers: {
+                    "Content-Type":"application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("message").innerText=data.message;
+            });
+        }
+    </script>
+    <button onclick="loadDashboard()">Login</button>
+</body>
+</html>

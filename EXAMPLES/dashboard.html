@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>DASHBOARD 💖😂🎉🎊</h1>
+    <p id="myname"></p>
+    <input type="text" id="name">
+
+
+    <script>
+        function loadDashboard() {
+            let name = document.getElementById("name").value;
+        fetch(`http://localhost:3000/dashboard?name=${name}`)
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById("myname").innerHTML = data;
+        });
+        }
+
+        
+    </script>
+    <button onclick="loadDashboard()">Next</button>
+
+</body>
+</html>

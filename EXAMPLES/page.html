@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="message"></p>
+    <script>
+        function showData() {
+            fetch("http://localhost:3000/page", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("message").innerText=data.message;
+            })
+            .catch(error => {
+                document.getElementById("message").innerText="Error connecting to server.....";
+            });
+        }
+        showData();
+    </script>
+</body>
+</html>
